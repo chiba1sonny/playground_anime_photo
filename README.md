@@ -4,6 +4,18 @@
 
 基本的な基準は、画像の輪郭を抽出するー画像を減色処理、ノイズ減少処理するーこの２つを結合する。
 
+## まとめて実行する場合
+
+自分の写真を用意し、以下のコマンドで結果を保存します。画面表示が不要なため、WSL でも実行できます。
+
+```sh
+python -m pip install numpy opencv-python
+python anime.py icon.jpg result.png --colors 8
+python -m unittest -v
+```
+
+色数を減らすと、同じ色で塗られる領域が広がります。以下では処理を順番に説明します。
+
 ## 1.OpenCVをインストールする
 
 ### 1)Anaconda Promptを開く
@@ -21,8 +33,6 @@ pip install opencv-python
 ```py
 import cv2
 import numpy as np
-import matplotlib.image as img
-from matplotlib import pyplot as plt
 ```
 
 ### 2)元画像の読み出し
